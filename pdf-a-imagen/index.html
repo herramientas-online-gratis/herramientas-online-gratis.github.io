@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertir PDF a JPG o PNG gratis, sin subir el archivo</title>
+<meta name="description" content="Convierte cada página de un PDF en una imagen JPG o PNG. Gratis, sin registro y sin subir tu documento a ningún servidor. Hasta 300 ppp.">
+<link rel="canonical" href="https://oriol-spec.github.io/pdf-a-imagen/">
+<meta name="theme-color" content="#ffcf1a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Herramientas Online Gratis">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Convertir PDF a JPG o PNG gratis, sin subir el archivo">
+<meta property="og:description" content="Convierte cada página de un PDF en una imagen JPG o PNG. Gratis, sin registro y sin subir tu documento a ningún servidor. Hasta 300 ppp.">
+<meta property="og:url" content="https://oriol-spec.github.io/pdf-a-imagen/">
+<meta property="og:image" content="https://oriol-spec.github.io/assets/img/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/icono-180.png">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/estilos.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/anuncios.js"></script>
+<script src="../assets/js/comun.js" defer></script>
+<script src="../assets/js/pdf-a-imagen.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Convertir PDF a imagen", "url": "https://oriol-spec.github.io/pdf-a-imagen/", "description": "Convierte cada página de un PDF en una imagen JPG o PNG. Gratis, sin registro y sin subir tu documento a ningún servidor. Hasta 300 ppp.", "inLanguage": "es", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Cualquiera", "browserRequirements": "Requiere JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://oriol-spec.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Convertir PDF a imagen", "item": "https://oriol-spec.github.io/pdf-a-imagen/"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="banda">
+<header class="cabecera ancho">
+<a class="logo" href="../">Herramientas Online Gratis</a>
+<button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+<nav class="menu" id="menu" aria-label="Herramientas"><ul><li><a href="../comprimir-imagenes/">Comprimir imágenes</a></li><li><a href="../pdf-a-imagen/" aria-current="page">PDF a imagen</a></li><li><a href="../generador-de-contrasenas/">Contraseñas</a></li><li><a href="../contador-de-palabras/">Contador de palabras</a></li><li><a href="../conversor-de-unidades/">Unidades</a></li><li><a href="../calculadora-de-porcentajes/">Porcentajes</a></li></ul></nav>
+</header>
+<div class="titular ancho">
+<nav class="migas" aria-label="Ruta"><a href="../">Inicio</a> / PDF a imagen</nav>
+<h1>Convertir PDF a imagen</h1>
+<p>Pasa las páginas de un PDF a JPG o PNG. El documento no sale de tu dispositivo.</p>
+</div>
+</div>
+<main id="contenido" class="ancho">
+<section class="herramienta" aria-label="Convertidor de PDF a imagen">
+<label class="zona" id="zona">
+<input type="file" accept="application/pdf,.pdf" aria-label="Elegir PDF">
+<span class="boton-principal">Elegir PDF</span>
+<span class="ayuda">También puedes arrastrarlo aquí.</span>
+</label>
+<div id="panel" hidden>
+<p class="nombre-pdf" id="nombre"></p>
+<p id="estado" role="status"></p>
+<form id="form-clave" hidden>
+<div class="campo"><label for="clave">Contraseña del PDF</label><input type="password" id="clave" autocomplete="off"></div>
+<button class="boton-principal">Abrir</button>
+</form>
+<form id="opciones" class="opciones-pdf" hidden>
+<div class="opciones">
+<div class="campo"><label for="formato">Formato</label>
+<select id="formato"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div>
+<div class="campo"><label for="ppp">Resolución</label>
+<select id="ppp"><option value="96">96 ppp, para pantalla</option><option value="150" selected>150 ppp, normal</option><option value="300">300 ppp, para imprimir</option></select></div>
+<div class="campo"><label for="rango">Páginas</label><input type="text" id="rango" autocomplete="off" aria-describedby="rango-ayuda">
+<p class="ayuda" id="rango-ayuda">Déjalo vacío para todas. Ejemplo: 1-3, 5</p></div>
+</div>
+<div class="botones"><button class="boton-principal" id="convertir">Convertir</button>
+<button type="button" class="boton" id="cancelar" hidden>Cancelar</button>
+<button type="button" class="boton" id="zip" hidden>Descargar todas en ZIP</button></div>
+</form>
+<ul class="paginas" id="paginas"></ul>
+</div>
+</section>
+<div class="anuncio" data-anuncio="principal"></div>
+<div class="cuerpo">
+<article class="texto">
+<h2>Cómo pasar un PDF a JPG</h2>
+<ol>
+<li>Elige el PDF o arrástralo a la página.</li>
+<li>Selecciona el formato, la resolución y, si no lo quieres entero, las páginas.</li>
+<li>Pulsa «Convertir» y descarga cada página por separado o todas en un ZIP.</li>
+</ol>
+<p>Cada página se convierte en una imagen independiente, numerada en el nombre del archivo para que se mantenga el orden.</p>
+<h2>¿JPG o PNG?</h2>
+<p>JPG ocupa menos y va bien para páginas con fotos o para enviar por mensajería. PNG no pierde calidad, así que el texto pequeño, las tablas y los planos quedan más nítidos, a cambio de un archivo mayor.</p>
+<div class="anuncio" data-anuncio="contenido"></div>
+<h2>Qué resolución necesitas</h2>
+<table>
+<caption>Tamaño de una página A4 según la resolución</caption>
+<thead><tr><th scope="col">Resolución</th><th scope="col">Píxeles</th><th scope="col">Uso</th></tr></thead>
+<tbody>
+<tr><th scope="row">96 ppp</th><td>793 × 1122</td><td>Ver en pantalla o enviar por chat</td></tr>
+<tr><th scope="row">150 ppp</th><td>1240 × 1753</td><td>Uso general y presentaciones</td></tr>
+<tr><th scope="row">300 ppp</th><td>2480 × 3507</td><td>Imprimir o ampliar detalles</td></tr>
+</tbody>
+</table>
+<h2>Preguntas frecuentes</h2>
+<h3>¿Es seguro para documentos privados?</h3>
+<p>El PDF se abre y se convierte dentro de tu navegador, sin enviarlo a ningún servidor. Puedes usarlo con contratos, facturas o documentos de identidad. Al cerrar la pestaña no queda copia en esta web.</p>
+<h3>¿Funciona con un PDF con contraseña?</h3>
+<p>Sí, siempre que la conozcas. La herramienta te la pedirá para abrir el documento. No sirve para saltarse una contraseña que no tienes.</p>
+<h3>¿Hay un máximo de páginas?</h3>
+<p>No. En un documento largo o con un móvil antiguo, convierte por tramos, por ejemplo 1-20 y luego 21-40, para no agotar la memoria.</p>
+<h3>¿Se puede copiar el texto de la imagen?</h3>
+<p>No directamente, porque una imagen solo contiene píxeles. Si necesitas el texto, cópialo del PDF original.</p>
+<h2>Otras herramientas</h2>
+<ul class="otras"><li><a href="../comprimir-imagenes/">Comprimir imágenes online</a></li><li><a href="../generador-de-contrasenas/">Generador de contraseñas seguras</a></li><li><a href="../contador-de-palabras/">Contador de palabras y caracteres</a></li><li><a href="../conversor-de-unidades/">Conversor de unidades</a></li><li><a href="../calculadora-de-porcentajes/">Calculadora de porcentajes</a></li></ul>
+</article>
+<aside class="lateral" aria-label="Publicidad"><div class="anuncio" data-anuncio="lateral"></div></aside>
+</div>
+</main>
+<footer class="pie"><div class="ancho">
+<ul>
+<li><a href="../contacto/">Acerca de y contacto</a></li>
+<li><a href="../privacidad/">Privacidad y cookies</a></li>
+<li><a href="../aviso-legal/">Aviso legal</a></li>
+</ul>
+<p>Herramientas Online Gratis. Tus archivos y textos se procesan en tu dispositivo.</p>
+</div></footer>
+</body>
+</html>

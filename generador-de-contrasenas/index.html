@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de contraseñas seguras y aleatorias gratis</title>
+<meta name="description" content="Crea contraseñas seguras y aleatorias de 8 a 64 caracteres con letras, números y símbolos. Se generan en tu navegador y no se guardan.">
+<link rel="canonical" href="https://oriol-spec.github.io/generador-de-contrasenas/">
+<meta name="theme-color" content="#ffcf1a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Herramientas Online Gratis">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Generador de contraseñas seguras y aleatorias gratis">
+<meta property="og:description" content="Crea contraseñas seguras y aleatorias de 8 a 64 caracteres con letras, números y símbolos. Se generan en tu navegador y no se guardan.">
+<meta property="og:url" content="https://oriol-spec.github.io/generador-de-contrasenas/">
+<meta property="og:image" content="https://oriol-spec.github.io/assets/img/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/icono-180.png">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/estilos.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/anuncios.js"></script>
+<script src="../assets/js/comun.js" defer></script>
+<script src="../assets/js/contrasenas.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Generador de contraseñas seguras", "url": "https://oriol-spec.github.io/generador-de-contrasenas/", "description": "Crea contraseñas seguras y aleatorias de 8 a 64 caracteres con letras, números y símbolos. Se generan en tu navegador y no se guardan.", "inLanguage": "es", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Cualquiera", "browserRequirements": "Requiere JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://oriol-spec.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Generador de contraseñas seguras", "item": "https://oriol-spec.github.io/generador-de-contrasenas/"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="banda">
+<header class="cabecera ancho">
+<a class="logo" href="../">Herramientas Online Gratis</a>
+<button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+<nav class="menu" id="menu" aria-label="Herramientas"><ul><li><a href="../comprimir-imagenes/">Comprimir imágenes</a></li><li><a href="../pdf-a-imagen/">PDF a imagen</a></li><li><a href="../generador-de-contrasenas/" aria-current="page">Contraseñas</a></li><li><a href="../contador-de-palabras/">Contador de palabras</a></li><li><a href="../conversor-de-unidades/">Unidades</a></li><li><a href="../calculadora-de-porcentajes/">Porcentajes</a></li></ul></nav>
+</header>
+<div class="titular ancho">
+<nav class="migas" aria-label="Ruta"><a href="../">Inicio</a> / Contraseñas</nav>
+<h1>Generador de contraseñas seguras</h1>
+<p>Crea una contraseña aleatoria y cópiala. Se genera en tu navegador y no se guarda ni se envía.</p>
+</div>
+</div>
+<main id="contenido" class="ancho">
+<section class="herramienta" aria-label="Generador de contraseñas">
+<output class="clave" id="clave" aria-label="Contraseña generada" translate="no"></output>
+<div class="fuerza"><meter id="nivel" min="0" max="128" low="50" high="70" optimum="128" value="0" aria-label="Fortaleza"></meter><p class="ayuda" id="fuerza"></p></div>
+<div id="opciones">
+<div class="campo"><label for="largo">Longitud: <span class="valor" id="largo-valor">16</span> caracteres</label>
+<input type="range" id="largo" min="8" max="64" value="16"></div>
+<fieldset class="casillas"><legend class="etiqueta">Incluir</legend>
+<label><input type="checkbox" id="mayusculas" checked> Mayúsculas (A-Z)</label>
+<label><input type="checkbox" id="minusculas" checked> Minúsculas (a-z)</label>
+<label><input type="checkbox" id="numeros" checked> Números (0-9)</label>
+<label><input type="checkbox" id="simbolos" checked> Símbolos (!@#…)</label>
+<label><input type="checkbox" id="claros"> Evitar los que se confunden (I, l, 1, O, o, 0)</label>
+</fieldset>
+</div>
+<div class="botones"><button type="button" class="boton-principal" id="copiar">Copiar contraseña</button><button type="button" class="boton" id="otra">Generar otra</button></div>
+</section>
+<div class="anuncio" data-anuncio="principal"></div>
+<div class="cuerpo">
+<article class="texto">
+<h2>Qué hace segura una contraseña</h2>
+<p>Lo que más cuenta es la longitud y que sea aleatoria. Añadir un símbolo a una palabra conocida ayuda poco, porque los programas que adivinan claves ya prueban variantes como «Madrid2024!». Una clave de 16 caracteres al azar no sigue ningún patrón que se pueda adivinar.</p>
+<h3>Qué son los bits de entropía</h3>
+<p>Miden cuántas combinaciones posibles hay. Cada bit de más dobla el número de intentos necesarios. Como referencia, por debajo de 50 bits la marcamos como débil y a partir de 100 como muy fuerte.</p>
+<div class="anuncio" data-anuncio="contenido"></div>
+<h2>Qué longitud usar</h2>
+<ul>
+<li><strong>16 caracteres o más</strong> para cuentas normales, si las guardas en un gestor de contraseñas.</li>
+<li><strong>20 o más</strong> para el correo principal, el banco y la clave del propio gestor.</li>
+<li><strong>Solo letras y números, pero más larga,</strong> si la web no acepta símbolos. Cuatro caracteres más compensan de sobra su falta.</li>
+</ul>
+<h2>Consejos para proteger tus cuentas</h2>
+<ul>
+<li>Usa una contraseña distinta en cada sitio. Si roban la de una web, no servirá en las demás.</li>
+<li>Guárdalas en un gestor de contraseñas en lugar de en una nota o un correo.</li>
+<li>Activa la verificación en dos pasos, sobre todo en el correo, porque desde él se recuperan las otras cuentas.</li>
+<li>Cámbiala si sospechas que se ha filtrado. No hace falta hacerlo cada pocos meses sin motivo.</li>
+</ul>
+<h2>Preguntas frecuentes</h2>
+<h3>¿Podéis ver la contraseña que genero?</h3>
+<p>No. Se crea en tu dispositivo con el generador criptográfico del navegador (<code>crypto.getRandomValues</code>), no se envía y no se guarda. Al recargar la página desaparece, así que cópiala antes.</p>
+<h3>¿Para qué sirve evitar los caracteres que se confunden?</h3>
+<p>Para claves que alguien tendrá que leer y escribir a mano, como la del wifi. Así no hay dudas entre la O y el 0 o entre la l y el 1.</p>
+<h2>Otras herramientas</h2>
+<ul class="otras"><li><a href="../comprimir-imagenes/">Comprimir imágenes online</a></li><li><a href="../pdf-a-imagen/">Convertir PDF a imagen</a></li><li><a href="../contador-de-palabras/">Contador de palabras y caracteres</a></li><li><a href="../conversor-de-unidades/">Conversor de unidades</a></li><li><a href="../calculadora-de-porcentajes/">Calculadora de porcentajes</a></li></ul>
+</article>
+<aside class="lateral" aria-label="Publicidad"><div class="anuncio" data-anuncio="lateral"></div></aside>
+</div>
+</main>
+<footer class="pie"><div class="ancho">
+<ul>
+<li><a href="../contacto/">Acerca de y contacto</a></li>
+<li><a href="../privacidad/">Privacidad y cookies</a></li>
+<li><a href="../aviso-legal/">Aviso legal</a></li>
+</ul>
+<p>Herramientas Online Gratis. Tus archivos y textos se procesan en tu dispositivo.</p>
+</div></footer>
+</body>
+</html>

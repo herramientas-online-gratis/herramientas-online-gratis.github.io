@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprimir imágenes online gratis: JPG, PNG y WebP</title>
+<meta name="description" content="Reduce el peso de tus fotos JPG, PNG y WebP gratis y sin subirlas a internet. Elige la calidad o un tamaño máximo en KB y descárgalas al momento.">
+<link rel="canonical" href="https://oriol-spec.github.io/comprimir-imagenes/">
+<meta name="theme-color" content="#ffcf1a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Herramientas Online Gratis">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Comprimir imágenes online gratis: JPG, PNG y WebP">
+<meta property="og:description" content="Reduce el peso de tus fotos JPG, PNG y WebP gratis y sin subirlas a internet. Elige la calidad o un tamaño máximo en KB y descárgalas al momento.">
+<meta property="og:url" content="https://oriol-spec.github.io/comprimir-imagenes/">
+<meta property="og:image" content="https://oriol-spec.github.io/assets/img/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/icono-180.png">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/estilos.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/anuncios.js"></script>
+<script src="../assets/js/comun.js" defer></script>
+<script src="../assets/js/comprimir-imagenes.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Comprimir imágenes online", "url": "https://oriol-spec.github.io/comprimir-imagenes/", "description": "Reduce el peso de tus fotos JPG, PNG y WebP gratis y sin subirlas a internet. Elige la calidad o un tamaño máximo en KB y descárgalas al momento.", "inLanguage": "es", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Cualquiera", "browserRequirements": "Requiere JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://oriol-spec.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Comprimir imágenes online", "item": "https://oriol-spec.github.io/comprimir-imagenes/"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="banda">
+<header class="cabecera ancho">
+<a class="logo" href="../">Herramientas Online Gratis</a>
+<button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+<nav class="menu" id="menu" aria-label="Herramientas"><ul><li><a href="../comprimir-imagenes/" aria-current="page">Comprimir imágenes</a></li><li><a href="../pdf-a-imagen/">PDF a imagen</a></li><li><a href="../generador-de-contrasenas/">Contraseñas</a></li><li><a href="../contador-de-palabras/">Contador de palabras</a></li><li><a href="../conversor-de-unidades/">Unidades</a></li><li><a href="../calculadora-de-porcentajes/">Porcentajes</a></li></ul></nav>
+</header>
+<div class="titular ancho">
+<nav class="migas" aria-label="Ruta"><a href="../">Inicio</a> / Comprimir imágenes</nav>
+<h1>Comprimir imágenes online</h1>
+<p>Reduce el peso de tus fotos JPG, PNG y WebP. Se procesan en tu dispositivo y no se suben a ningún servidor.</p>
+</div>
+</div>
+<main id="contenido" class="ancho">
+<section class="herramienta" aria-label="Compresor de imágenes">
+<label class="zona" id="zona">
+<input type="file" accept="image/*" multiple aria-label="Elegir imágenes">
+<span class="boton-principal">Elegir imágenes</span>
+<span class="ayuda">También puedes arrastrarlas aquí o pegarlas. JPG, PNG y WebP, varias a la vez.</span>
+</label>
+<div id="panel" hidden>
+<div class="opciones">
+<div class="campo"><label for="modo">Ajustar por</label>
+<select id="modo"><option value="calidad">Calidad</option><option value="tamano">Tamaño máximo</option></select></div>
+<div class="campo" id="campo-calidad"><label for="calidad">Calidad: <span class="valor" id="calidad-valor">75 %</span></label>
+<input type="range" id="calidad" min="10" max="100" step="5" value="75"></div>
+<div class="campo" id="campo-objetivo" hidden><label for="objetivo">KB por imagen</label>
+<input type="text" id="objetivo" inputmode="decimal" value="200" autocomplete="off"></div>
+<div class="campo"><label for="formato">Formato</label>
+<select id="formato"><option value="">El mismo</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></div>
+<div class="campo"><label for="lado">Lado más largo</label>
+<select id="lado"><option value="0">Sin cambiar</option><option value="3000">3000 px</option><option value="1920">1920 px</option><option value="1280">1280 px</option><option value="800">800 px</option></select></div>
+</div>
+<p class="resumen" id="resumen" role="status"></p>
+<ul class="lista" id="lista"></ul>
+<div class="botones"><button type="button" class="boton-principal" id="zip" hidden>Descargar todas en ZIP</button><button type="button" class="boton" id="vaciar">Vaciar la lista</button></div>
+</div>
+</section>
+<div class="anuncio" data-anuncio="principal"></div>
+<div class="cuerpo">
+<article class="texto">
+<h2>Cómo reducir el peso de una imagen</h2>
+<ol>
+<li>Elige una o varias fotos, arrástralas a la página o pégalas desde el portapapeles.</li>
+<li>Mueve la calidad hasta que el peso te convenga. Entre 70 % y 80 % rara vez se nota la diferencia en una foto.</li>
+<li>Descarga cada imagen o todas juntas en un ZIP.</li>
+</ol>
+<h2>Cómo dejar una foto en menos de 100 o 200 KB</h2>
+<p>Muchos formularios de empleo, oposiciones o trámites ponen un máximo de peso. Cambia «Ajustar por» a «Tamaño máximo» y escribe los KB. La herramienta busca la mayor calidad que cabe en ese límite y, si no es suficiente, reduce también las medidas de la imagen. Aquí 1 KB son 1000 bytes, de modo que el archivo también cumple en las webs que cuentan 1024.</p>
+<div class="anuncio" data-anuncio="contenido"></div>
+<h2>Qué formato elegir</h2>
+<table>
+<thead><tr><th scope="col">Formato</th><th scope="col">Úsalo para</th><th scope="col">Transparencia</th></tr></thead>
+<tbody>
+<tr><th scope="row">JPG</th><td>Fotos. Se abre en cualquier sitio.</td><td>No</td></tr>
+<tr><th scope="row">PNG</th><td>Logotipos, capturas y dibujos con pocos colores.</td><td>Sí</td></tr>
+<tr><th scope="row">WebP</th><td>Imágenes para una web. Suele pesar menos que JPG.</td><td>Sí</td></tr>
+</tbody>
+</table>
+<p>Si tienes una foto guardada como PNG, pasarla a JPG o WebP es lo que más peso ahorra. Al pasar a JPG, las zonas transparentes quedan en blanco.</p>
+<h2>Preguntas frecuentes</h2>
+<h3>¿Se pierde calidad?</h3>
+<p>Un poco, porque la compresión descarta detalles. En los PNG se reduce el número de colores, y con la calidad al 100 % no se pierde nada. Guarda siempre el original por si lo necesitas más adelante.</p>
+<h3>¿Se borran los datos de ubicación de la foto?</h3>
+<p>Sí, la imagen comprimida no conserva los metadatos, como la ubicación GPS o el modelo de cámara. La excepción es una foto que ya ocupaba menos: en ese caso recibes el original sin cambios, y la lista te lo indica.</p>
+<h3>¿Por qué mi imagen no baja de peso?</h3>
+<p>Probablemente ya estaba comprimida, como las fotos que llegan por WhatsApp. Prueba con menos calidad, con menos píxeles en «Lado más largo» o con el formato WebP.</p>
+<h2>Otras herramientas</h2>
+<ul class="otras"><li><a href="../pdf-a-imagen/">Convertir PDF a imagen</a></li><li><a href="../generador-de-contrasenas/">Generador de contraseñas seguras</a></li><li><a href="../contador-de-palabras/">Contador de palabras y caracteres</a></li><li><a href="../conversor-de-unidades/">Conversor de unidades</a></li><li><a href="../calculadora-de-porcentajes/">Calculadora de porcentajes</a></li></ul>
+</article>
+<aside class="lateral" aria-label="Publicidad"><div class="anuncio" data-anuncio="lateral"></div></aside>
+</div>
+</main>
+<footer class="pie"><div class="ancho">
+<ul>
+<li><a href="../contacto/">Acerca de y contacto</a></li>
+<li><a href="../privacidad/">Privacidad y cookies</a></li>
+<li><a href="../aviso-legal/">Aviso legal</a></li>
+</ul>
+<p>Herramientas Online Gratis. Tus archivos y textos se procesan en tu dispositivo.</p>
+</div></footer>
+</body>
+</html>
