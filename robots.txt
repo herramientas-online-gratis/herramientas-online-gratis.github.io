@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://oriol-spec.github.io/sitemap.xml
+Sitemap: https://herramientas-online-gratis.github.io/sitemap.xml

@@ -1,23 +1,23 @@
 # Herramientas Online Gratis
 
-Web estática en español para https://oriol-spec.github.io/. No necesita compilación ni servidor.
+Web estática en español para https://herramientas-online-gratis.github.io/. No necesita compilación ni servidor.
 
 ## Publicar
 
-1. Crea en GitHub un repositorio público llamado `oriol-spec.github.io`.
+1. En la organización `herramientas-online-gratis` de GitHub, crea un repositorio público llamado `herramientas-online-gratis.github.io`.
 2. Pulsa **Add file > Upload files** y arrastra todo el contenido de esta carpeta (no la carpeta en sí). `index.html` tiene que quedar en la raíz.
 3. Pulsa **Commit changes**.
 4. En **Settings > Pages**, elige **Deploy from a branch**, rama `main`, carpeta `/ (root)`.
 
-En unos minutos estará en https://oriol-spec.github.io/.
+En unos minutos estará en https://herramientas-online-gratis.github.io/.
 
 ## Aparecer en Google
 
-En [Search Console](https://search.google.com/search-console) añade la propiedad de tipo «Prefijo de la URL» `https://oriol-spec.github.io/`, verifica con el archivo HTML que te dan (súbelo a la raíz) y envía `sitemap.xml`.
+En [Search Console](https://search.google.com/search-console) añade la propiedad de tipo «Prefijo de la URL» `https://herramientas-online-gratis.github.io/`, verifica con el archivo HTML que te dan (súbelo a la raíz) y envía `sitemap.xml`.
 
 ## Activar AdSense
 
-1. Añade el sitio `oriol-spec.github.io` en AdSense.
+1. Añade el sitio `herramientas-online-gratis.github.io` en AdSense.
 2. Pon tu ID de editor en `assets/js/config.js` y en `ads.txt`. Para verificar el sitio, elige el método **ads.txt**.
 3. En AdSense, abre **Privacidad y mensajes** y publica el mensaje de normativas europeas. Es obligatorio para mostrar anuncios personalizados en Europa.
 4. Cuando te aprueben, activa los anuncios automáticos o crea bloques y pon sus números en `config.js`.
