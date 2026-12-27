@@ -185,4 +185,13 @@
       if (e.key === 'Escape' && cabecera.classList.contains('abierta')) { abrir(false); boton.focus(); }
     });
   }
+
+  /* ---------- Contador de visitas (GoatCounter, sin cookies) ----------
+     Está aquí porque todas las páginas cargan este archivo.
+     Las visitas en local no se cuentan. */
+  document.head.append(Web.crear('script', {
+    async: true,
+    src: 'https://gc.zgo.at/count.js',
+    'data-goatcounter': 'https://herramientas-online.goatcounter.com/count'
+  }));
 })();
