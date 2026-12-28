@@ -31,7 +31,7 @@
     if (!grupos.length) {
       actual = '';
       salida.textContent = '';
-      $('#fuerza').textContent = 'Marca al menos un tipo de carácter.';
+      $('#fuerza').textContent = Web.t('Marca al menos un tipo de carácter.');
       $('#nivel').value = 0;
       return;
     }
@@ -47,7 +47,7 @@
     var bits = Math.floor(n * Math.log2(todos.length));
     var nivel = bits < 50 ? 'Débil' : bits < 70 ? 'Aceptable' : bits < 100 ? 'Fuerte' : 'Muy fuerte';
     $('#nivel').value = Math.min(bits, 128);
-    $('#fuerza').textContent = nivel + ' · unos ' + bits + ' bits de entropía';
+    $('#fuerza').textContent = Web.t(nivel) + ' · ' + Web.t('unos {0} bits de entropía', bits);
   }
 
   largo.addEventListener('input', generar);

@@ -80,19 +80,27 @@ img { max-width: 100%; }
 .menu a { display: block; padding: .5rem .625rem; border-radius: 6px; text-decoration: none; font-size: .9375rem; font-weight: 550; white-space: nowrap; }
 .menu a:hover { background: rgb(0 0 0 / .1); }
 .menu a[aria-current] { background: var(--sobre-cinta); color: var(--cinta); }
+.idioma { order: 1; flex: none; padding: .4rem .75rem; border: 2px solid currentColor; border-radius: 6px; text-decoration: none; font-size: .9375rem; font-weight: 650; }
+.idioma:hover { background: rgb(0 0 0 / .1); }
 .menu-boton { display: none; }
-@media (max-width: 62rem) {
+@media (max-width: 70rem) {
   .cabecera { flex-wrap: wrap; }
   .logo { flex: 1 1 0; min-width: 0; }
   .js .menu-boton {
     display: block; font: inherit; font-weight: 650; min-height: 44px; padding: 0 .9rem; cursor: pointer;
     color: inherit; background: none; border: 2px solid currentColor; border-radius: 6px;
   }
+  .idioma { order: 0; display: inline-flex; align-items: center; min-height: 44px; }
   .menu { width: 100%; }
   .js .menu { display: none; }
   .js .abierta .menu { display: block; }
   .menu ul { flex-direction: column; padding-bottom: .5rem; }
   .menu a { padding: .7rem .625rem; font-size: 1.0625rem; }
+}
+@media (max-width: 24rem) {
+  .cabecera { column-gap: .5rem; }
+  .logo { font-size: 1rem; }
+  .idioma, .js .menu-boton { padding-inline: .5rem; }
 }
 .titular { padding-block: clamp(1rem, 3vw, 2.25rem) clamp(1.5rem, 3vw, 2.25rem); }
 .titular p { margin-top: .75rem; font-size: 1.125rem; line-height: 1.5; max-width: 42rem; font-weight: 480; }

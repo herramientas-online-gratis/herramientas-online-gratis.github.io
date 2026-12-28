@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var $ = Web.$, crear = Web.crear;
+  var $ = Web.$, crear = Web.crear, t = Web.t;
   var MAX_PIXELES = 16777216; // por encima, los móviles no pueden crear la imagen
   var LIB = Web.raiz + 'assets/lib/pdfjs/';
 
@@ -47,13 +47,13 @@
     $('#opciones').hidden = true;
     formClave.hidden = true;
     $('#nombre').textContent = archivo.name;
-    decir('Abriendo el PDF…');
+    decir(t('Abriendo el PDF…'));
     if (pdf) { pdf.loadingTask.destroy(); pdf = null; }
 
     var lib;
     try { lib = await cargarLibreria(); } catch (e) {
       if (mia !== vuelta) return;
-      return decir('No se ha podido cargar el conversor. Comprueba la conexión y que el navegador esté actualizado.', true);
+      return decir(t('No se ha podido cargar el conversor. Comprueba la conexión y que el navegador esté actualizado.'), true);
     }
     try {
       var doc = await lib.getDocument({
@@ -70,16 +70,16 @@
       $('#opciones').hidden = false;
       $('#rango').value = '';
       $('#rango').placeholder = pdf.numPages > 1 ? '1-' + pdf.numPages : '1';
-      decir(pdf.numPages === 1 ? '1 página.' : pdf.numPages + ' páginas.');
+      decir(pdf.numPages === 1 ? t('1 página.') : t('{0} páginas.', pdf.numPages));
     } catch (e) {
       if (mia !== vuelta) return;
       if (e.name === 'PasswordException') {
         formClave.hidden = false;
-        decir(password ? 'La contraseña no es correcta.' : 'Este PDF está protegido. Escribe su contraseña para abrirlo.', !!password);
+        decir(t(password ? 'La contraseña no es correcta.' : 'Este PDF está protegido. Escribe su contraseña para abrirlo.'), !!password);
         clave.value = '';
         clave.focus();
       } else {
-        decir('No se ha podido abrir. Puede que el archivo esté dañado o que no sea un PDF.', true);
+        decir(t('No se ha podido abrir. Puede que el archivo esté dañado o que no sea un PDF.'), true);
       }
     }
   }
@@ -126,7 +126,7 @@
     var lista = leerRango($('#rango').value, pdf.numPages);
     if (!lista) {
       $('#rango').focus();
-      return decir('Revisa las páginas. Este PDF tiene ' + pdf.numPages + '. Ejemplo: 1-3, 5', true);
+      return decir(t('Revisa las páginas. Este PDF tiene {0}. Ejemplo: 1-3, 5', pdf.numPages), true);
     }
     var mia = ++vuelta, tipo = $('#formato').value, ppp = Number($('#ppp').value);
     var ext = tipo === 'image/png' ? 'png' : 'jpg', cifras = String(pdf.numPages).length;
@@ -137,24 +137,24 @@
 
     for (var i = 0; i < lista.length; i++) {
       var n = lista[i], r;
-      decir('Convirtiendo página ' + (i + 1) + ' de ' + lista.length + '…');
+      decir(t('Convirtiendo página {0} de {1}…', i + 1, lista.length));
       try { r = await paginaAImagen(n, ppp, tipo); } catch (e) { r = null; }
       if (mia !== vuelta) return;
       if (!r) { fallos.push(n); continue; }
       if (r.reducida) reducidas++;
-      r.nombre = Web.sinExtension(archivo.name) + '-pagina-' + String(n).padStart(cifras, '0') + '.' + ext;
+      r.nombre = Web.sinExtension(archivo.name) + t('-pagina-') + String(n).padStart(cifras, '0') + '.' + ext;
       r.url = URL.createObjectURL(r.blob);
       resultados.push(r);
       paginas.append(crear('li', { className: 'pagina' }, [
-        crear('img', { src: r.url, alt: 'Página ' + n, loading: 'lazy' }),
-        crear('p', { textContent: 'Página ' + n + ' · ' + r.ancho + ' × ' + r.alto + ' px · ' + Web.formatoBytes(r.blob.size) }),
-        crear('a', { className: 'boton', href: r.url, download: r.nombre, textContent: 'Descargar', 'aria-label': 'Descargar página ' + n })
+        crear('img', { src: r.url, alt: t('Página {0}', n), loading: 'lazy' }),
+        crear('p', { textContent: t('Página {0}', n) + ' · ' + r.ancho + ' × ' + r.alto + ' px · ' + Web.formatoBytes(r.blob.size) }),
+        crear('a', { className: 'boton', href: r.url, download: r.nombre, textContent: t('Descargar'), 'aria-label': t('Descargar página {0}', n) })
       ]));
     }
     fin();
-    var texto = resultados.length === 1 ? '1 imagen lista.' : resultados.length + ' imágenes listas.';
-    if (reducidas) texto += ' Algunas se han hecho con menos resolución de la pedida por su gran tamaño.';
-    if (fallos.length) texto += ' No se han podido convertir las páginas: ' + fallos.join(', ') + '.';
+    var texto = resultados.length === 1 ? t('1 imagen lista.') : t('{0} imágenes listas.', resultados.length);
+    if (reducidas) texto += ' ' + t('Algunas se han hecho con menos resolución de la pedida por su gran tamaño.');
+    if (fallos.length) texto += ' ' + t('No se han podido convertir las páginas: {0}.', fallos.join(', '));
     decir(texto, fallos.length > 0);
   }
 
@@ -173,7 +173,7 @@
       panel.hidden = false;
       $('#opciones').hidden = formClave.hidden = true;
       $('#nombre').textContent = lista[0].name;
-      return decir('Este archivo no es un PDF.', true);
+      return decir(t('Este archivo no es un PDF.'), true);
     }
     archivo = f;
     abrir();
@@ -183,13 +183,13 @@
   $('#cancelar').addEventListener('click', function () {
     vuelta++;
     fin();
-    decir('Conversión cancelada.' + (resultados.length ? ' Puedes descargar las páginas que ya están hechas.' : ''));
+    decir(t('Conversión cancelada.') + (resultados.length ? ' ' + t('Puedes descargar las páginas que ya están hechas.') : ''));
   });
   $('#zip').addEventListener('click', async function () {
     var b = this;
     b.disabled = true;
-    try { await Web.descargarZip(resultados, Web.sinExtension(archivo.name) + '-imagenes.zip'); }
-    catch (e) { decir('No se ha podido crear el ZIP. Descarga las páginas una a una.', true); }
+    try { await Web.descargarZip(resultados, Web.sinExtension(archivo.name) + t('-imagenes.zip')); }
+    catch (e) { decir(t('No se ha podido crear el ZIP. Descarga las páginas una a una.'), true); }
     b.disabled = false;
   });
 })();

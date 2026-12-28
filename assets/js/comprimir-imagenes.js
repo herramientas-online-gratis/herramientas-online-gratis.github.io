@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var $ = Web.$, crear = Web.crear;
+  var $ = Web.$, crear = Web.crear, t = Web.t;
 
   var EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
   var MAX_PIXELES_IOS = 16777216; // límite de <canvas> en iPhone y iPad
@@ -19,7 +19,7 @@
     return new Promise(function (ok, error) {
       lienzo.toBlob(function (b) {
         if (b && b.type === tipo) ok(b);
-        else error(new Error('El navegador no puede crear este formato'));
+        else error(new Error(t('El navegador no puede crear este formato')));
       }, tipo, q);
     });
   }
@@ -35,7 +35,7 @@
         else p.ok(new Blob([e.data.png], { type: 'image/png' }));
       };
       obrero.onerror = function () {
-        pendientes.forEach(function (p) { p.error(new Error('Fallo al comprimir el PNG')); });
+        pendientes.forEach(function (p) { p.error(new Error(t('Fallo al comprimir el PNG'))); });
         pendientes.clear();
         obrero.terminate();
         obrero = null;
@@ -52,7 +52,7 @@
   function dibujar(img, ancho, alto, tipo) {
     var c = crear('canvas', { width: ancho, height: alto });
     var ctx = c.getContext('2d', { willReadFrequently: tipo === 'image/png' });
-    if (!ctx) throw new Error('Imagen demasiado grande');
+    if (!ctx) throw new Error(t('Imagen demasiado grande'));
     if (tipo === 'image/jpeg') { // JPG no admite transparencia
       ctx.fillStyle = '#fff';
       ctx.fillRect(0, 0, ancho, alto);
@@ -102,7 +102,7 @@
         var url = URL.createObjectURL(archivo);
         var img = new Image();
         img.onload = function () { URL.revokeObjectURL(url); ok(img); };
-        img.onerror = function () { URL.revokeObjectURL(url); error(new Error('No se puede abrir esta imagen')); };
+        img.onerror = function () { URL.revokeObjectURL(url); error(new Error(t('No se puede abrir esta imagen'))); };
         img.src = url;
       });
     });
@@ -131,7 +131,7 @@
       var original = { blob: archivo, ancho: w0, alto: h0, tipo: tipo, intacta: true };
 
       if (a.porTamano) {
-        if (!a.max) throw new Error('Escribe un tamaño máximo en KB');
+        if (!a.max) throw new Error(t('Escribe un tamaño máximo en KB'));
         if (igual && archivo.size <= a.max) return original;
         var r = await hastaTamano(img, w, h, tipo, a.max);
         r.tipo = tipo;
@@ -147,7 +147,7 @@
 
   /* ---------- Interfaz ---------- */
 
-  function nombreFinal(it) { return Web.sinExtension(it.archivo.name) + '-comprimida.' + EXT[it.resultado.tipo]; }
+  function nombreFinal(it) { return Web.sinExtension(it.archivo.name) + t('-comprimida.') + EXT[it.resultado.tipo]; }
 
   function pintar(it) {
     it.detalle.textContent = '';
@@ -155,7 +155,7 @@
     it.fila.classList.toggle('con-error', !!it.error);
     if (it.error) { it.detalle.textContent = it.error; return; }
     if (!it.resultado) {
-      it.detalle.textContent = Web.formatoBytes(it.archivo.size) + ' · comprimiendo…';
+      it.detalle.textContent = Web.formatoBytes(it.archivo.size) + ' · ' + t('comprimiendo…');
       return;
     }
     var r = it.resultado, dif = 1 - r.blob.size / it.archivo.size;
@@ -165,11 +165,11 @@
       ' · ' + r.ancho + ' × ' + r.alto + ' px'
     );
     var nota = '';
-    if (r.intacta) nota = 'Ya ocupaba menos. Se conserva el original sin cambios.';
-    else if (r.noCabe) nota = 'No se ha podido bajar hasta el tamaño pedido.';
-    else if (dif < 0) nota = 'En este formato ocupa más que el original.';
+    if (r.intacta) nota = t('Ya ocupaba menos. Se conserva el original sin cambios.');
+    else if (r.noCabe) nota = t('No se ha podido bajar hasta el tamaño pedido.');
+    else if (dif < 0) nota = t('En este formato ocupa más que el original.');
     if (nota) it.detalle.append(crear('span', { className: 'nota-fila', textContent: nota }));
-    it.ahorro.textContent = r.intacta ? '' : (dif >= 0 ? '−' : '+') + Math.round(Math.abs(dif) * 100) + ' %';
+    it.ahorro.textContent = r.intacta ? '' : (dif >= 0 ? '−' : '+') + t('{0} %', Math.round(Math.abs(dif) * 100));
     var url = URL.createObjectURL(r.blob);
     if (it.url) URL.revokeObjectURL(it.url);
     it.url = url;
@@ -181,13 +181,13 @@
     var faltan = imagenes.filter(function (i) { return !i.resultado && !i.error; }).length;
     $('#zip').hidden = faltan > 0 || hechas.length < 2;
     if (!imagenes.length) { panel.hidden = true; return; }
-    if (faltan) { resumen.textContent = 'Comprimiendo… quedan ' + faltan + ' de ' + imagenes.length; return; }
+    if (faltan) { resumen.textContent = t('Comprimiendo… quedan {0} de {1}', faltan, imagenes.length); return; }
     if (!hechas.length) { resumen.textContent = ''; return; }
     var antes = 0, ahora = 0;
     hechas.forEach(function (i) { antes += i.archivo.size; ahora += i.resultado.blob.size; });
     var pct = Math.round((1 - ahora / antes) * 100);
     resumen.textContent = Web.formatoBytes(antes) + ' → ' + Web.formatoBytes(ahora) +
-      (pct > 0 ? '. Has ahorrado un ' + pct + ' %.' : '.');
+      (pct > 0 ? t('. Has ahorrado un {0} %.', pct) : '.');
   }
 
   async function procesar() {
@@ -199,7 +199,7 @@
     for (var it of imagenes.slice()) {
       if (it.resultado || it.error) continue;
       var r = null, fallo = '';
-      try { r = await comprimir(it.archivo, a); } catch (e) { fallo = e.message || 'No se ha podido comprimir'; }
+      try { r = await comprimir(it.archivo, a); } catch (e) { fallo = e.message || t('No se ha podido comprimir'); }
       if (mia !== vuelta) return; // han cambiado los ajustes o la lista
       it.resultado = r;
       it.error = fallo;
@@ -213,14 +213,14 @@
   function anadir(archivos) {
     archivos.forEach(function (archivo) {
       var it = { archivo: archivo };
-      if (/gif|svg/.test(archivo.type)) it.rechazo = 'Los GIF y SVG no son compatibles. Usa JPG, PNG o WebP.';
-      else if (!/^image\//.test(archivo.type) && !/\.(hei[cf]|avif)$/i.test(archivo.name)) it.rechazo = 'Este archivo no es una imagen.';
+      if (/gif|svg/.test(archivo.type)) it.rechazo = t('Los GIF y SVG no son compatibles. Usa JPG, PNG o WebP.');
+      else if (!/^image\//.test(archivo.type) && !/\.(hei[cf]|avif)$/i.test(archivo.name)) it.rechazo = t('Este archivo no es una imagen.');
       it.error = it.rechazo || '';
       it.mini = crear('img', { className: 'mini', alt: '' });
       it.detalle = crear('p', { className: 'fila-detalle' });
       it.ahorro = crear('span', { className: 'ahorro' });
-      it.boton = crear('button', { type: 'button', className: 'boton', textContent: 'Descargar', hidden: true });
-      it.boton.setAttribute('aria-label', 'Descargar ' + archivo.name);
+      it.boton = crear('button', { type: 'button', className: 'boton', textContent: t('Descargar'), hidden: true });
+      it.boton.setAttribute('aria-label', t('Descargar') + ' ' + archivo.name);
       it.boton.addEventListener('click', function () { Web.descargar(it.resultado.blob, nombreFinal(it)); });
       it.fila = crear('li', { className: 'fila' }, [
         it.mini,
@@ -242,12 +242,12 @@
     $('#campo-objetivo').hidden = modo.value !== 'tamano';
   }
   modo.addEventListener('change', function () { mostrarModo(); procesarLuego(); });
-  calidad.addEventListener('input', function () { $('#calidad-valor').textContent = calidad.value + ' %'; procesarLuego(); });
+  calidad.addEventListener('input', function () { $('#calidad-valor').textContent = t('{0} %', calidad.value); procesarLuego(); });
   objetivo.addEventListener('input', Web.retardo(procesar, 600));
   formato.addEventListener('change', procesarLuego);
   lado.addEventListener('change', procesarLuego);
   mostrarModo();
-  $('#calidad-valor').textContent = calidad.value + ' %';
+  $('#calidad-valor').textContent = t('{0} %', calidad.value);
 
   $('#zip').addEventListener('click', async function () {
     var b = this;
@@ -255,8 +255,8 @@
     try {
       await Web.descargarZip(imagenes.filter(function (i) { return i.resultado; }).map(function (i) {
         return { nombre: nombreFinal(i), blob: i.resultado.blob };
-      }), 'imagenes-comprimidas.zip');
-    } catch (e) { resumen.textContent = 'No se ha podido crear el ZIP. Descarga las imágenes una a una.'; }
+      }), t('imagenes-comprimidas.zip'));
+    } catch (e) { resumen.textContent = t('No se ha podido crear el ZIP. Descarga las imágenes una a una.'); }
     b.disabled = false;
   });
 
@@ -272,6 +272,6 @@
   aBlob(crear('canvas', { width: 1, height: 1 }), 'image/webp', 0.8).catch(function () {
     var op = $('option[value="image/webp"]', formato);
     op.disabled = true;
-    op.textContent = 'WebP (no disponible en este navegador)';
+    op.textContent = t('WebP (no disponible en este navegador)');
   });
 })();

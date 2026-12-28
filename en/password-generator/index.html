@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strong random password generator, free</title>
+<meta name="description" content="Create strong, random passwords of 8 to 64 characters with letters, numbers and symbols. They are generated in your browser and never saved.">
+<link rel="canonical" href="https://herramientas-online-gratis.github.io/en/password-generator/">
+<link rel="alternate" hreflang="es" href="https://herramientas-online-gratis.github.io/generador-de-contrasenas/">
+<link rel="alternate" hreflang="en" href="https://herramientas-online-gratis.github.io/en/password-generator/">
+<link rel="alternate" hreflang="x-default" href="https://herramientas-online-gratis.github.io/en/password-generator/">
+<meta name="theme-color" content="#ffcf1a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Strong random password generator, free">
+<meta property="og:description" content="Create strong, random passwords of 8 to 64 characters with letters, numbers and symbols. They are generated in your browser and never saved.">
+<meta property="og:url" content="https://herramientas-online-gratis.github.io/en/password-generator/">
+<meta property="og:image" content="https://herramientas-online-gratis.github.io/assets/img/share-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icono-180.png">
+<link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/estilos.css?v=2">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/anuncios.js"></script>
+<script src="../../assets/js/en.js?v=2" defer></script>
+<script src="../../assets/js/comun.js?v=2" defer></script>
+<script src="../../assets/js/contrasenas.js?v=2" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Strong password generator", "url": "https://herramientas-online-gratis.github.io/en/password-generator/", "description": "Create strong, random passwords of 8 to 64 characters with letters, numbers and symbols. They are generated in your browser and never saved.", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://herramientas-online-gratis.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "Strong password generator", "item": "https://herramientas-online-gratis.github.io/en/password-generator/"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Skip to content</a>
+<div class="banda">
+<header class="cabecera ancho">
+<a class="logo" href="../">Free Online Tools</a>
+<a class="idioma" href="../../generador-de-contrasenas/" hreflang="es" lang="es">Español</a>
+<button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="menu" id="menu" aria-label="Tools"><ul><li><a href="../compress-images/">Compress images</a></li><li><a href="../pdf-to-image/">PDF to image</a></li><li><a href="../password-generator/" aria-current="page">Passwords</a></li><li><a href="../word-counter/">Word counter</a></li><li><a href="../unit-converter/">Units</a></li><li><a href="../percentage-calculator/">Percentages</a></li></ul></nav>
+</header>
+<div class="titular ancho">
+<nav class="migas" aria-label="Breadcrumb"><a href="../">Home</a> / Passwords</nav>
+<h1>Strong password generator</h1>
+<p>Create a random password and copy it. It is generated in your browser and is never saved or sent.</p>
+</div>
+</div>
+<main id="contenido" class="ancho">
+<section class="herramienta" aria-label="Password generator">
+<output class="clave" id="clave" aria-label="Generated password" translate="no"></output>
+<div class="fuerza"><meter id="nivel" min="0" max="128" low="50" high="70" optimum="128" value="0" aria-label="Strength"></meter><p class="ayuda" id="fuerza"></p></div>
+<div id="opciones">
+<div class="campo"><label for="largo">Length: <span class="valor" id="largo-valor">16</span> characters</label>
+<input type="range" id="largo" min="8" max="64" value="16"></div>
+<fieldset class="casillas"><legend class="etiqueta">Include</legend>
+<label><input type="checkbox" id="mayusculas" checked> Uppercase (A-Z)</label>
+<label><input type="checkbox" id="minusculas" checked> Lowercase (a-z)</label>
+<label><input type="checkbox" id="numeros" checked> Numbers (0-9)</label>
+<label><input type="checkbox" id="simbolos" checked> Symbols (!@#…)</label>
+<label><input type="checkbox" id="claros"> Avoid look-alikes (I, l, 1, O, o, 0)</label>
+</fieldset>
+</div>
+<div class="botones"><button type="button" class="boton-principal" id="copiar">Copy password</button><button type="button" class="boton" id="otra">Generate another</button></div>
+</section>
+<div class="anuncio" data-anuncio="principal"></div>
+<div class="cuerpo">
+<article class="texto">
+<h2>What makes a password strong</h2>
+<p>What matters most is that it is long and random. Adding a symbol to a familiar word helps little, because password-guessing programs already try variations such as “London2024!”. A random 16-character password follows no pattern that can be guessed.</p>
+<h3>What bits of entropy are</h3>
+<p>They measure how many possible combinations there are. Each extra bit doubles the number of attempts needed. As a guide, we label anything under 50 bits as weak and 100 or more as very strong.</p>
+<div class="anuncio" data-anuncio="contenido"></div>
+<h2>What length to use</h2>
+<ul>
+<li><strong>16 characters or more</strong> for ordinary accounts, if you keep them in a password manager.</li>
+<li><strong>20 or more</strong> for your main email, your bank and the password manager itself.</li>
+<li><strong>Only letters and numbers, but longer,</strong> if the site does not accept symbols. Four extra characters more than make up for it.</li>
+</ul>
+<h2>Tips to protect your accounts</h2>
+<ul>
+<li>Use a different password on every site. If one site is breached, that password will not work anywhere else.</li>
+<li>Keep them in a password manager instead of a note or an email.</li>
+<li>Turn on two-step verification, especially for your email, because it is used to recover your other accounts.</li>
+<li>Change a password if you suspect it has leaked. There is no need to do it every few months without a reason.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3>Can you see the password I generate?</h3>
+<p>No. It is created on your device with the browser’s cryptographic generator (<code>crypto.getRandomValues</code>), and it is not sent or saved. It disappears when you reload the page, so copy it first.</p>
+<h3>Why avoid look-alike characters?</h3>
+<p>For passwords that someone will have to read and type by hand, such as a Wi-Fi password. That way nobody confuses O with 0 or l with 1.</p>
+<h2>Other tools</h2>
+<ul class="otras"><li><a href="../compress-images/">Compress images online</a></li><li><a href="../pdf-to-image/">Convert PDF to image</a></li><li><a href="../word-counter/">Word and character counter</a></li><li><a href="../unit-converter/">Unit converter</a></li><li><a href="../percentage-calculator/">Percentage calculator</a></li></ul>
+</article>
+<aside class="lateral" aria-label="Advertising"><div class="anuncio" data-anuncio="lateral"></div></aside>
+</div>
+</main>
+<footer class="pie"><div class="ancho">
+<ul>
+<li><a href="../contact/">About and contact</a></li>
+<li><a href="../privacy/">Privacy and cookies</a></li>
+<li><a href="../legal-notice/">Legal notice</a></li>
+</ul>
+<p>Free Online Tools. Your files and text are processed on your device.</p>
+</div></footer>
+</body>
+</html>

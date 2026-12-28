@@ -7,6 +7,17 @@
   Web.$ = function (sel, base) { return (base || document).querySelector(sel); };
   Web.$$ = function (sel, base) { return Array.from((base || document).querySelectorAll(sel)); };
 
+  /* ---------- Idioma ----------
+     Los textos se escriben en español. Las páginas de /en/ cargan antes en.js,
+     que trae la traducción de cada uno. {0}, {1}… se sustituyen por los datos. */
+  Web.ingles = document.documentElement.lang === 'en';
+  Web.local = Web.ingles ? 'en-US' : 'es-ES';
+  Web.t = function (texto) {
+    var datos = arguments;
+    var final = (Web.ingles && window.TEXTOS_EN && window.TEXTOS_EN[texto]) || texto;
+    return final.replace(/\{(\d)\}/g, function (_, i) { return datos[Number(i) + 1]; });
+  };
+
   /* Crea un elemento. El texto va siempre con textContent, nunca como HTML. */
   Web.crear = function (etiqueta, props, hijos) {
     var el = document.createElement(etiqueta);
@@ -18,11 +29,12 @@
     return el;
   };
 
-  /* ---------- Números en formato español ---------- */
+  /* ---------- Números ---------- */
 
   /* Acepta "1,5", "1.5", "1.234,56" y "1,234.56".
      Un punto seguido de tres cifras ("1.500") se lee como separador de miles;
-     en ese caso devuelve ambiguo = true para poder avisar. */
+     en ese caso devuelve ambiguo = true para poder avisar.
+     En inglés es al revés: la coma separa los miles y el punto los decimales. */
   Web.leerNumero = function (texto) {
     var t = String(texto).trim().replace(/[\s\u00a0\u202f']/g, '').replace(/^[\u2212\u2013]/, '-');
     var ambiguo = false;
@@ -33,8 +45,8 @@
       if (coma > punto) t = t.replace(/\./g, '').replace(',', '.');
       else t = t.replace(/,/g, '');
     } else if (coma > -1) {
-      t = t.split(',').length > 2 ? t.replace(/,/g, '') : t.replace(',', '.');
-    } else if (/^[+-]?[1-9]\d{0,2}(\.\d{3})+$/.test(t)) {
+      t = t.split(',').length > 2 || (Web.ingles && /^[+-]?[1-9]\d{0,2},\d{3}$/.test(t)) ? t.replace(/,/g, '') : t.replace(',', '.');
+    } else if (/^[+-]?[1-9]\d{0,2}(\.\d{3})+$/.test(t) && !(Web.ingles && t.split('.').length === 2)) {
       ambiguo = t.split('.').length === 2;
       t = t.replace(/\./g, '');
     }
@@ -49,19 +61,19 @@
     if (maxDecimales === undefined) {
       if (abs >= 1e15 || abs < 1e-6) {
         var p = n.toExponential(5).split('e');
-        return p[0].replace(/\.?0+$/, '').replace('.', ',') + ' × 10' + String(Number(p[1])).replace(/./g, function (c) { return '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]; });
+        return p[0].replace(/\.?0+$/, '').replace('.', Web.ingles ? '.' : ',') + ' × 10' + String(Number(p[1])).replace(/./g, function (c) { return '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]; });
       }
-      if (abs < 1) return n.toLocaleString('es-ES', { maximumSignificantDigits: 6 });
+      if (abs < 1) return n.toLocaleString(Web.local, { maximumSignificantDigits: 6 });
       maxDecimales = abs >= 1000 ? 4 : 6;
     }
-    var s = n.toLocaleString('es-ES', { maximumFractionDigits: maxDecimales });
+    var s = n.toLocaleString(Web.local, { maximumFractionDigits: maxDecimales });
     return s === '-0' ? '0' : s;
   };
 
   Web.formatoBytes = function (b) {
     if (b < 1000) return b + ' B';
-    if (b < 999500) return (b / 1000).toLocaleString('es-ES', { maximumFractionDigits: b < 10000 ? 1 : 0 }) + ' KB';
-    return (b / 1e6).toLocaleString('es-ES', { maximumFractionDigits: 2 }) + ' MB';
+    if (b < 999500) return (b / 1000).toLocaleString(Web.local, { maximumFractionDigits: b < 10000 ? 1 : 0 }) + ' KB';
+    return (b / 1e6).toLocaleString(Web.local, { maximumFractionDigits: 2 }) + ' MB';
   };
 
   /* ---------- Archivos ---------- */
@@ -75,7 +87,7 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
   };
 
-  Web.sinExtension = function (nombre) { return nombre.replace(/\.[^.]+$/, '') || 'archivo'; };
+  Web.sinExtension = function (nombre) { return nombre.replace(/\.[^.]+$/, '') || Web.t('archivo'); };
 
   /* Evita que dos archivos del ZIP se llamen igual. */
   Web.nombreUnico = function (nombre, usados) {
@@ -160,7 +172,7 @@
     }
     clearTimeout(boton._t);
     boton._texto = boton._texto || boton.textContent;
-    boton.textContent = bien ? 'Copiado' : 'No se ha podido copiar';
+    boton.textContent = Web.t(bien ? 'Copiado' : 'No se ha podido copiar');
     boton._t = setTimeout(function () { boton.textContent = boton._texto; }, 1800);
   };
 

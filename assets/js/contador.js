@@ -3,10 +3,10 @@
   var $ = Web.$, crear = Web.crear;
   var texto = $('#texto');
   var PALABRA = /[\p{L}\p{N}\p{M}]+(?:[.,:'’\-·@/_][\p{L}\p{N}\p{M}]+)*/gu;
-  var VACIAS = new Set(('a al algo ante antes aquel aquella aún aunque así bien cada casi como cómo con contra cual cuál cuando de del desde donde dos e el él ella ellas ellos en entre era eran es esa esas ese eso esos esta está están estas este esto estos estar fue fueron ha han hasta hay he la las le les lo los más me mi mis muy mucho nada ni no nos o os otra otro otros para pero poco por porque pues que qué quien se sea ser si sí sido sin sobre solo son su sus también tan tanto te tiene todo toda todos todas tu tus un una uno unos unas usted va y ya yo').split(' '));
+  var VACIAS = new Set((Web.ingles ? window.TEXTOS_EN.VACIAS : 'a al algo ante antes aquel aquella aún aunque así bien cada casi como cómo con contra cual cuál cuando de del desde donde dos e el él ella ellas ellos en entre era eran es esa esas ese eso esos esta está están estas este esto estos estar fue fueron ha han hasta hay he la las le les lo los más me mi mis muy mucho nada ni no nos o os otra otro otros para pero poco por porque pues que qué quien se sea ser si sí sido sin sobre solo son su sus también tan tanto te tiene todo toda todos todas tu tus un una uno unos unas usted va y ya yo').split(' '));
   var LIMITES = [['Publicación en X (Twitter)', 280], ['SMS', 160], ['Metadescripción de Google (orientativo)', 155], ['Título SEO (orientativo)', 60], ['Texto de Instagram', 2200]];
-  var corte = window.Intl && Intl.Segmenter ? new Intl.Segmenter('es', { granularity: 'grapheme' }) : null;
-  var num = function (n) { return n.toLocaleString('es-ES'); };
+  var corte = window.Intl && Intl.Segmenter ? new Intl.Segmenter(Web.ingles ? 'en' : 'es', { granularity: 'grapheme' }) : null;
+  var num = function (n) { return n.toLocaleString(Web.local); };
 
   function contar(t) { // un emoji cuenta como un carácter
     if (!corte || t.length > 100000) return Array.from(t).length;
@@ -26,9 +26,9 @@
 
   var filas = LIMITES.map(function (l) {
     var m = crear('meter', { min: 0, max: l[1], value: 0 });
-    m.setAttribute('aria-label', l[0]);
+    m.setAttribute('aria-label', Web.t(l[0]));
     var v = crear('span', { className: 'limite-valor' });
-    $('#limites').append(crear('li', {}, [crear('span', { textContent: l[0] }), v, m]));
+    $('#limites').append(crear('li', {}, [crear('span', { textContent: Web.t(l[0]) }), v, m]));
     return { max: l[1], barra: m, valor: v };
   });
 
@@ -55,8 +55,8 @@
 
     var cuenta = new Map();
     palabras.forEach(function (p) {
-      p = p.toLocaleLowerCase('es');
-      if (p.length > 1 && !VACIAS.has(p) && !/^[\d.,:]+$/.test(p)) cuenta.set(p, (cuenta.get(p) || 0) + 1);
+      p = p.toLocaleLowerCase(Web.ingles ? 'en' : 'es');
+      if (p.length > 1 && !VACIAS.has(p.replace(/’/g, "'")) && !/^[\d.,:]+$/.test(p)) cuenta.set(p, (cuenta.get(p) || 0) + 1);
     });
     var top = Array.from(cuenta).filter(function (x) { return x[1] > 1; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 10);
     var ol = $('#repetidas');
@@ -64,7 +64,7 @@
     top.forEach(function (x) {
       ol.append(crear('li', {}, [
         crear('span', { textContent: x[0] }),
-        crear('span', { textContent: num(x[1]) + ' (' + (x[1] / palabras.length * 100).toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' %)' })
+        crear('span', { textContent: num(x[1]) + ' (' + Web.t('{0} %', (x[1] / palabras.length * 100).toLocaleString(Web.local, { maximumFractionDigits: 1 })) + ')' })
       ]));
     });
     $('#sin-repetidas').hidden = top.length > 0;

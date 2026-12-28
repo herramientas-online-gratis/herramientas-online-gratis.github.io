@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit converter: weight, length and temperature</title>
+<meta name="description" content="Convert pounds to kilograms, inches to centimeters, Fahrenheit to Celsius, gallons to liters and many more units. Free and instant.">
+<link rel="canonical" href="https://herramientas-online-gratis.github.io/en/unit-converter/">
+<link rel="alternate" hreflang="es" href="https://herramientas-online-gratis.github.io/conversor-de-unidades/">
+<link rel="alternate" hreflang="en" href="https://herramientas-online-gratis.github.io/en/unit-converter/">
+<link rel="alternate" hreflang="x-default" href="https://herramientas-online-gratis.github.io/en/unit-converter/">
+<meta name="theme-color" content="#ffcf1a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Unit converter: weight, length and temperature">
+<meta property="og:description" content="Convert pounds to kilograms, inches to centimeters, Fahrenheit to Celsius, gallons to liters and many more units. Free and instant.">
+<meta property="og:url" content="https://herramientas-online-gratis.github.io/en/unit-converter/">
+<meta property="og:image" content="https://herramientas-online-gratis.github.io/assets/img/share-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icono-180.png">
+<link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/estilos.css?v=2">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/anuncios.js"></script>
+<script src="../../assets/js/en.js?v=2" defer></script>
+<script src="../../assets/js/comun.js?v=2" defer></script>
+<script src="../../assets/js/unidades.js?v=2" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Unit converter", "url": "https://herramientas-online-gratis.github.io/en/unit-converter/", "description": "Convert pounds to kilograms, inches to centimeters, Fahrenheit to Celsius, gallons to liters and many more units. Free and instant.", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://herramientas-online-gratis.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "Unit converter", "item": "https://herramientas-online-gratis.github.io/en/unit-converter/"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Skip to content</a>
+<div class="banda">
+<header class="cabecera ancho">
+<a class="logo" href="../">Free Online Tools</a>
+<a class="idioma" href="../../conversor-de-unidades/" hreflang="es" lang="es">Español</a>
+<button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="menu" id="menu" aria-label="Tools"><ul><li><a href="../compress-images/">Compress images</a></li><li><a href="../pdf-to-image/">PDF to image</a></li><li><a href="../password-generator/">Passwords</a></li><li><a href="../word-counter/">Word counter</a></li><li><a href="../unit-converter/" aria-current="page">Units</a></li><li><a href="../percentage-calculator/">Percentages</a></li></ul></nav>
+</header>
+<div class="titular ancho">
+<nav class="migas" aria-label="Breadcrumb"><a href="../">Home</a> / Units</nav>
+<h1>Unit converter</h1>
+<p>Convert weight, length, temperature, volume and area.</p>
+</div>
+</div>
+<main id="contenido" class="ancho">
+<section class="herramienta" aria-label="Unit converter">
+<fieldset class="grupos" aria-label="What do you want to convert?">
+<label><input type="radio" name="grupo" value="peso" checked autocomplete="off">Weight</label>
+<label><input type="radio" name="grupo" value="longitud" autocomplete="off">Length</label>
+<label><input type="radio" name="grupo" value="temperatura" autocomplete="off">Temperature</label>
+<label><input type="radio" name="grupo" value="volumen" autocomplete="off">Volume</label>
+<label><input type="radio" name="grupo" value="superficie" autocomplete="off">Area</label>
+</fieldset>
+<div class="conversor">
+<div class="campo"><label for="valor">Amount</label><input type="text" id="valor" inputmode="decimal" value="1" autocomplete="off"></div>
+<div class="campo"><label for="de">From</label><select id="de" autocomplete="off"></select></div>
+<button type="button" class="boton" id="cambiar" aria-label="Swap the units">Swap</button>
+<div class="campo"><label for="a">To</label><select id="a" autocomplete="off"></select></div>
+</div>
+<p class="resultado" id="resultado" role="status"></p>
+<p class="ayuda aviso" id="aviso"></p>
+<table><caption>In other units</caption><tbody id="equivalencias"></tbody></table>
+</section>
+<div class="anuncio" data-anuncio="principal"></div>
+<div class="cuerpo">
+<article class="texto">
+<h2>How to use the converter</h2>
+<p>Choose what you want to convert, enter the amount and select the units. The result changes as you type, and the same amount in every other unit appears below. Use a period for decimals, as in 1.5. A comma followed by exactly three digits is read as a thousands separator.</p>
+<h2>Pounds to kilograms</h2>
+<p>One pound is exactly 0.45359237 kg. To go from pounds to kilograms, multiply by 0.4536. To do it in your head, halve the number and take off 10%: 150 lb is 75 − 7.5, about 67.5 kg.</p>
+<table>
+<caption>Pounds to kilograms</caption>
+<thead><tr><th scope="col">Pounds</th><th scope="col">Kilograms</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 lb</th><td>0.45 kg</td></tr>
+<tr><th scope="row">5 lb</th><td>2.27 kg</td></tr>
+<tr><th scope="row">10 lb</th><td>4.54 kg</td></tr>
+<tr><th scope="row">20 lb</th><td>9.07 kg</td></tr>
+<tr><th scope="row">50 lb</th><td>22.68 kg</td></tr>
+<tr><th scope="row">100 lb</th><td>45.36 kg</td></tr>
+<tr><th scope="row">150 lb</th><td>68.04 kg</td></tr>
+<tr><th scope="row">180 lb</th><td>81.65 kg</td></tr>
+<tr><th scope="row">200 lb</th><td>90.72 kg</td></tr>
+</tbody>
+</table>
+<div class="anuncio" data-anuncio="contenido"></div>
+<h2>Inches to centimeters</h2>
+<p>One inch is exactly 2.54 cm. Screens are measured diagonally, so a 55-inch TV is almost 140 cm from corner to corner, not across.</p>
+<table>
+<caption>Inches to centimeters</caption>
+<thead><tr><th scope="col">Inches</th><th scope="col">Centimeters</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 in</th><td>2.54 cm</td></tr>
+<tr><th scope="row">2 in</th><td>5.08 cm</td></tr>
+<tr><th scope="row">5 in</th><td>12.7 cm</td></tr>
+<tr><th scope="row">10 in</th><td>25.4 cm</td></tr>
+<tr><th scope="row">12 in</th><td>30.48 cm</td></tr>
+<tr><th scope="row">24 in</th><td>60.96 cm</td></tr>
+<tr><th scope="row">32 in</th><td>81.28 cm</td></tr>
+<tr><th scope="row">55 in</th><td>139.7 cm</td></tr>
+<tr><th scope="row">65 in</th><td>165.1 cm</td></tr>
+</tbody>
+</table>
+<h2>Fahrenheit to Celsius</h2>
+<p>Subtract 32 from the degrees Fahrenheit and divide by 1.8. The other way around, multiply by 1.8 and add 32.</p>
+<table>
+<caption>Fahrenheit to Celsius</caption>
+<thead><tr><th scope="col">Fahrenheit</th><th scope="col">Celsius</th></tr></thead>
+<tbody>
+<tr><th scope="row">0 °F</th><td>−17.8 °C</td></tr>
+<tr><th scope="row">32 °F</th><td>0 °C</td></tr>
+<tr><th scope="row">50 °F</th><td>10 °C</td></tr>
+<tr><th scope="row">68 °F</th><td>20 °C</td></tr>
+<tr><th scope="row">86 °F</th><td>30 °C</td></tr>
+<tr><th scope="row">98.6 °F</th><td>37 °C</td></tr>
+<tr><th scope="row">104 °F</th><td>40 °C</td></tr>
+<tr><th scope="row">212 °F</th><td>100 °C</td></tr>
+<tr><th scope="row">350 °F</th><td>176.7 °C</td></tr>
+<tr><th scope="row">400 °F</th><td>204.4 °C</td></tr>
+</tbody>
+</table>
+<h2>Frequently asked questions</h2>
+<h3>What is the difference between a US gallon and a UK gallon?</h3>
+<p>The US gallon is 3.785 liters and the UK gallon is 4.546. American recipes and cars use the first one.</p>
+<h3>How long is a foot?</h3>
+<p>30.48 cm, which is 12 inches. A person who is 5 feet 9 inches tall measures 175.26 cm.</p>
+<h3>How many milliliters are in a cup?</h3>
+<p>In an American recipe, about 237 mL. In other countries it is usually taken as 250 mL.</p>
+<h2>Other tools</h2>
+<ul class="otras"><li><a href="../compress-images/">Compress images online</a></li><li><a href="../pdf-to-image/">Convert PDF to image</a></li><li><a href="../password-generator/">Strong password generator</a></li><li><a href="../word-counter/">Word and character counter</a></li><li><a href="../percentage-calculator/">Percentage calculator</a></li></ul>
+</article>
+<aside class="lateral" aria-label="Advertising"><div class="anuncio" data-anuncio="lateral"></div></aside>
+</div>
+</main>
+<footer class="pie"><div class="ancho">
+<ul>
+<li><a href="../contact/">About and contact</a></li>
+<li><a href="../privacy/">Privacy and cookies</a></li>
+<li><a href="../legal-notice/">Legal notice</a></li>
+</ul>
+<p>Free Online Tools. Your files and text are processed on your device.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convert PDF to JPG or PNG free, without uploading</title>
+<meta name="description" content="Turn every page of a PDF into a JPG or PNG image. Free, no sign-up, and your document is never uploaded to a server. Up to 300 dpi.">
+<link rel="canonical" href="https://herramientas-online-gratis.github.io/en/pdf-to-image/">
+<link rel="alternate" hreflang="es" href="https://herramientas-online-gratis.github.io/pdf-a-imagen/">
+<link rel="alternate" hreflang="en" href="https://herramientas-online-gratis.github.io/en/pdf-to-image/">
+<link rel="alternate" hreflang="x-default" href="https://herramientas-online-gratis.github.io/en/pdf-to-image/">
+<meta name="theme-color" content="#ffcf1a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Online Tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Convert PDF to JPG or PNG free, without uploading">
+<meta property="og:description" content="Turn every page of a PDF into a JPG or PNG image. Free, no sign-up, and your document is never uploaded to a server. Up to 300 dpi.">
+<meta property="og:url" content="https://herramientas-online-gratis.github.io/en/pdf-to-image/">
+<meta property="og:image" content="https://herramientas-online-gratis.github.io/assets/img/share-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icono-180.png">
+<link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/estilos.css?v=2">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/anuncios.js"></script>
+<script src="../../assets/js/en.js?v=2" defer></script>
+<script src="../../assets/js/comun.js?v=2" defer></script>
+<script src="../../assets/js/pdf-a-imagen.js?v=2" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Convert PDF to image", "url": "https://herramientas-online-gratis.github.io/en/pdf-to-image/", "description": "Turn every page of a PDF into a JPG or PNG image. Free, no sign-up, and your document is never uploaded to a server. Up to 300 dpi.", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://herramientas-online-gratis.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "Convert PDF to image", "item": "https://herramientas-online-gratis.github.io/en/pdf-to-image/"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Skip to content</a>
+<div class="banda">
+<header class="cabecera ancho">
+<a class="logo" href="../">Free Online Tools</a>
+<a class="idioma" href="../../pdf-a-imagen/" hreflang="es" lang="es">Español</a>
+<button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="menu" id="menu" aria-label="Tools"><ul><li><a href="../compress-images/">Compress images</a></li><li><a href="../pdf-to-image/" aria-current="page">PDF to image</a></li><li><a href="../password-generator/">Passwords</a></li><li><a href="../word-counter/">Word counter</a></li><li><a href="../unit-converter/">Units</a></li><li><a href="../percentage-calculator/">Percentages</a></li></ul></nav>
+</header>
+<div class="titular ancho">
+<nav class="migas" aria-label="Breadcrumb"><a href="../">Home</a> / PDF to image</nav>
+<h1>Convert PDF to image</h1>
+<p>Turn the pages of a PDF into JPG or PNG. The document never leaves your device.</p>
+</div>
+</div>
+<main id="contenido" class="ancho">
+<section class="herramienta" aria-label="PDF to image converter">
+<label class="zona" id="zona">
+<input type="file" accept="application/pdf,.pdf" aria-label="Choose PDF">
+<span class="boton-principal">Choose PDF</span>
+<span class="ayuda">You can also drag it here.</span>
+</label>
+<div id="panel" hidden>
+<p class="nombre-pdf" id="nombre"></p>
+<p id="estado" role="status"></p>
+<form id="form-clave" hidden>
+<div class="campo"><label for="clave">PDF password</label><input type="password" id="clave" autocomplete="off"></div>
+<button class="boton-principal">Open</button>
+</form>
+<form id="opciones" class="opciones-pdf" hidden>
+<div class="opciones">
+<div class="campo"><label for="formato">Format</label>
+<select id="formato"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div>
+<div class="campo"><label for="ppp">Resolution</label>
+<select id="ppp"><option value="96">96 dpi, for screens</option><option value="150" selected>150 dpi, standard</option><option value="300">300 dpi, for printing</option></select></div>
+<div class="campo"><label for="rango">Pages</label><input type="text" id="rango" autocomplete="off" aria-describedby="rango-ayuda">
+<p class="ayuda" id="rango-ayuda">Leave empty for all pages. Example: 1-3, 5</p></div>
+</div>
+<div class="botones"><button class="boton-principal" id="convertir">Convert</button>
+<button type="button" class="boton" id="cancelar" hidden>Cancel</button>
+<button type="button" class="boton" id="zip" hidden>Download all as ZIP</button></div>
+</form>
+<ul class="paginas" id="paginas"></ul>
+</div>
+</section>
+<div class="anuncio" data-anuncio="principal"></div>
+<div class="cuerpo">
+<article class="texto">
+<h2>How to convert a PDF to JPG</h2>
+<ol>
+<li>Choose the PDF or drag it onto the page.</li>
+<li>Select the format, the resolution and, if you do not want the whole document, the pages.</li>
+<li>Press “Convert” and download each page separately or all of them in a ZIP.</li>
+</ol>
+<p>Each page becomes a separate image, numbered in the file name so the order is kept.</p>
+<h2>JPG or PNG?</h2>
+<p>JPG files are smaller and work well for pages with photos or for sending by chat. PNG loses no quality, so small text, tables and drawings look sharper, in exchange for a larger file.</p>
+<div class="anuncio" data-anuncio="contenido"></div>
+<h2>Which resolution you need</h2>
+<table>
+<caption>Size of an A4 page by resolution</caption>
+<thead><tr><th scope="col">Resolution</th><th scope="col">Pixels</th><th scope="col">Use</th></tr></thead>
+<tbody>
+<tr><th scope="row">96 dpi</th><td>793 × 1122</td><td>Viewing on screen or sending by chat</td></tr>
+<tr><th scope="row">150 dpi</th><td>1240 × 1753</td><td>General use and presentations</td></tr>
+<tr><th scope="row">300 dpi</th><td>2480 × 3507</td><td>Printing or zooming in on details</td></tr>
+</tbody>
+</table>
+<h2>Frequently asked questions</h2>
+<h3>Is it safe for private documents?</h3>
+<p>The PDF is opened and converted inside your browser, without being sent to any server. You can use it with contracts, invoices or identity documents. When you close the tab, no copy is left on this site.</p>
+<h3>Does it work with a password-protected PDF?</h3>
+<p>Yes, as long as you know the password. The tool will ask you for it to open the document. It cannot be used to get around a password you do not have.</p>
+<h3>Is there a page limit?</h3>
+<p>No. With a long document or an older phone, convert it in parts, for example 1-20 and then 21-40, so you do not run out of memory.</p>
+<h3>Can I copy the text from the image?</h3>
+<p>Not directly, because an image only contains pixels. If you need the text, copy it from the original PDF.</p>
+<h2>Other tools</h2>
+<ul class="otras"><li><a href="../compress-images/">Compress images online</a></li><li><a href="../password-generator/">Strong password generator</a></li><li><a href="../word-counter/">Word and character counter</a></li><li><a href="../unit-converter/">Unit converter</a></li><li><a href="../percentage-calculator/">Percentage calculator</a></li></ul>
+</article>
+<aside class="lateral" aria-label="Advertising"><div class="anuncio" data-anuncio="lateral"></div></aside>
+</div>
+</main>
+<footer class="pie"><div class="ancho">
+<ul>
+<li><a href="../contact/">About and contact</a></li>
+<li><a href="../privacy/">Privacy and cookies</a></li>
+<li><a href="../legal-notice/">Legal notice</a></li>
+</ul>
+<p>Free Online Tools. Your files and text are processed on your device.</p>
+</div></footer>
+</body>
+</html>

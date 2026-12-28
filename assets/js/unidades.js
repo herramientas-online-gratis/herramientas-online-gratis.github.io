@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var $ = Web.$, crear = Web.crear;
+  var $ = Web.$, crear = Web.crear, t = Web.t;
   // Cada valor es el equivalente en la unidad base de su grupo (kg, m, l, m²).
   var U = {
     peso: { ini: ['kg', 'lb'], u: {
@@ -37,26 +37,26 @@
     aviso.textContent = '';
     tabla.textContent = '';
     if (isNaN(n)) {
-      res.textContent = valor.value.trim() ? 'Escribe solo un número' : 'Escribe una cantidad';
+      res.textContent = t(valor.value.trim() ? 'Escribe solo un número' : 'Escribe una cantidad');
       return;
     }
     if (grupo === 'temperatura' && convertir(n, de.value, 'K') < -1e-9) {
-      res.textContent = 'No existe esa temperatura';
-      aviso.textContent = 'El cero absoluto es −273,15 °C, −459,67 °F o 0 K.';
+      res.textContent = t('No existe esa temperatura');
+      aviso.textContent = t('El cero absoluto es −273,15 °C, −459,67 °F o 0 K.');
       return;
     }
     if (n < 0 && grupo !== 'temperatura') {
-      res.textContent = 'Escribe una cantidad positiva';
+      res.textContent = t('Escribe una cantidad positiva');
       return;
     }
-    if (r.ambiguo) aviso.textContent = 'Se ha leído como ' + Web.formatoNumero(n) + '. Para los decimales usa la coma: ' + valor.value.trim().replace('.', ',') + '.';
+    if (r.ambiguo) aviso.textContent = t('Se ha leído como {0}. Para los decimales usa la coma: {1}.', Web.formatoNumero(n), valor.value.trim().replace('.', ','));
     res.textContent = '';
-    res.append(ver(n) + ' ' + de.value + ' = ', crear('strong', { textContent: ver(convertir(n, de.value, a.value)) + ' ' + a.value }));
+    res.append(ver(n) + ' ' + t(de.value) + ' = ', crear('strong', { textContent: ver(convertir(n, de.value, a.value)) + ' ' + t(a.value) }));
     Object.keys(U[grupo].u).forEach(function (k) {
       if (k === de.value) return;
       tabla.append(crear('tr', {}, [
-        crear('th', { scope: 'row', textContent: U[grupo].u[k][0] }),
-        crear('td', { textContent: ver(convertir(n, de.value, k)) + ' ' + k })
+        crear('th', { scope: 'row', textContent: t(U[grupo].u[k][0]) }),
+        crear('td', { textContent: ver(convertir(n, de.value, k)) + ' ' + t(k) })
       ]));
     });
   }
@@ -67,9 +67,9 @@
     [de, a].forEach(function (s, i) {
       s.textContent = '';
       Object.entries(U[g].u).forEach(function (e) {
-        s.append(crear('option', { value: e[0], textContent: e[1][0] + ' (' + e[0] + ')' }));
+        s.append(crear('option', { value: e[0], textContent: t(e[1][0]) + ' (' + t(e[0]) + ')' }));
       });
-      s.value = U[g].ini[i];
+      s.value = U[g].ini[Web.ingles ? 1 - i : i]; // en inglés se parte de libras, pulgadas, °F…
     });
     calcular();
   }
